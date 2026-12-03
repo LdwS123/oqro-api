@@ -1,0 +1,13 @@
+name: Problem with the API or the documentation
+description: A wrong answer, an error, or something in the README that does not match the API
+body:
+  - type: input
+    attributes:
+      label: Endpoint
+      description: "For example GET /api/v1/insider-trades, with the parameters you sent (never your key)"
+  - type: textarea
+    attributes:
+      label: What happened
+      description: "The status code, what you expected, and what you got. Leave out your key and personal data."
+    validations:
+      required: true
