@@ -2,9 +2,9 @@
 
 # OQRO REST API (free)
 
-A free, read-only JSON API with 26 endpoints for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, filings and enforcement, federal contracts, lobbying, prices and rankings** on US-listed companies. Every row carries the link to the official record it was read from.
+A free, read-only JSON API with 29 endpoints for **insider trades, Congress stock trades, hedge fund 13F moves, SEC-reported financials, short interest, filings and enforcement, mergers and acquisitions, federal contracts, lobbying, prices and rankings** on US-listed companies, plus the history of official US economic series. Every row carries the link to the official record it was read from.
 
-- **Price:** free. All 26 endpoints, no credit card, no trial that runs out, no paid tier for the API. You need a personal API key from a free OQRO account (an email address is enough).
+- **Price:** free. All 29 endpoints, no credit card, no trial that runs out, no paid tier for the API. You need a personal API key from a free OQRO account (an email address is enough).
 - **Base URL:** `https://oqro.io/api/v1`
 - **Live reference:** <https://oqro.io/docs/api>
 - **OpenAPI 3.1 file:** [openapi.json](openapi.json) here, and always current at <https://oqro.io/openapi.json>. Import it into Postman, Insomnia or a code generator.
@@ -68,7 +68,7 @@ Every row has `source_url`, the official record (an SEC filing, a House or Senat
 
 The minute and day windows are UTC. The Python example in [examples/](examples/) handles `429` by sleeping for `Retry-After`.
 
-## Endpoints (26)
+## Endpoints (29)
 
 All endpoints are free with a free key. Paged endpoints accept `limit` and `cursor`. Exact parameters, limits and examples for each endpoint are in the live reference, <https://oqro.io/docs/api>.
 
@@ -111,6 +111,9 @@ All endpoints are free with a free key. Paged endpoints accept `limit` and `curs
 | `GET /lobbying?ticker=` | Federal lobbying spend from Lobbying Disclosure Act reports; quarter totals in `meta.quarter_totals`. |
 | `GET /calendar` | Earnings dates, economic releases, 13F and 10-Q deadlines, dividends and splits. Filters: `days`, `kind`, `ticker`. |
 | `GET /economy` | Treasury yields, the Fed rate, inflation, jobs, futures positioning and the next releases, each with its date and source. |
+| `GET /economy/series` | History of official series: Treasury yields, fed funds, CPI, jobs, CFTC positioning, Treasury cash and debt, Federal Reserve H.10 exchange rates. Without `series`, the list of ids. Filters: `series`, `group`, `from`, `to`. |
+| `GET /ma` | Mergers and acquisitions read from SEC 8-K filings. Coverage is partial. Filters: `acquirer`, `target`, `ticker`, `cik`, `sector`, `status`, `from`, `to`, `updated_since`. |
+| `GET /ma/{id}` | One deal with every published development and the quoted passage of the filing. |
 | `GET /export` | Events as CSV (UTF-8 with BOM), up to 1,000 rows a page and 10,000 per query. |
 
 ## Example questions the API answers
@@ -123,7 +126,7 @@ All endpoints are free with a free key. Paged endpoints accept `limit` and `curs
 
 ## Sources
 
-SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, N-PORT, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports, FINRA short interest and off-exchange volume. Every record links to its source document.
+SEC EDGAR (Forms 4, 5, 144, 13F, 8-K, N-PORT, Schedules 13D and 13G), House and Senate periodic transaction reports, USAspending.gov, Lobbying Disclosure Act reports, FINRA short interest and off-exchange volume. Economic series come from the US Treasury, the Federal Reserve, the New York Fed, the Bureau of Labor Statistics and the CFTC. Every record links to its source.
 
 ## What is free
 
